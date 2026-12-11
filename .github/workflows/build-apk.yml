@@ -1,10 +1,10 @@
-
 name: Cek APK Olustur
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -25,7 +25,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: ZIP dosyasını çıkar
+      - name: ZIP dosyasini cikar
         run: |
           ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
           mkdir unpacked
@@ -33,18 +33,11 @@ jobs:
           PROJECT_DIR=$(find unpacked -name settings.gradle -printf '%h\n' | head -n 1)
           cp -R "$PROJECT_DIR"/. .
 
-      - name: APK oluştur ve indirmeleri tekrarla
-        run: |
-          for i in 1 2 3 4 5; do
-            gradle --no-daemon assembleDebug && exit 0
-            echo "İndirme hatası, 60 saniye bekleniyor..."
-            sleep 60
-          done
-          exit 1
+      - name: APK olustur
+        run: gradle --no-daemon assembleDebug
 
-      - name: APK dosyasını kaydet
+      - name: APK dosyasini kaydet
         uses: actions/upload-artifact@v4
         with:
           name: Cek-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-q
+          path: app/build/outputs/apk/debug/app-debug.apkw
