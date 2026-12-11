@@ -25,10 +25,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Projeyi ZIP dosyasından çıkar
+      - name: ZIP dosyasını bul ve çıkar
         run: |
-          unzip -q Cek_Android_Telefondan_APK_Projesi.zip -d unpacked
-          cp -R unpacked/CekAndroid/. .
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ZIP dosyası depoda bulunamadı."
+            ls -la
+            exit 1
+          fi
+          mkdir unpacked
+          unzip -q "$ZIP_FILE" -d unpacked
+          PROJECT_DIR=$(find unpacked -name settings.gradle -printf '%h\n' | head -n 1)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Android projesi bulunamadı."
+            exit 1
+          fi
+          cp -R "$PROJECT_DIR"/. .
 
       - name: APK oluştur
         run: gradle --no-daemon assembleDebug
