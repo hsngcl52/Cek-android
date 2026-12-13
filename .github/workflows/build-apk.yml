@@ -1,43 +1,37 @@
-name: Cek APK Olustur
 
+name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Depoyu indir
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Java 17 kur
+      - name: Extract Android project archive
+        run: unzip -q Cek-Android-Guncel.zip -d .
+
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Gradle kur
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: ZIP dosyasini cikar
-        run: |
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
-          mkdir unpacked
-          unzip -q "$ZIP_FILE" -d unpacked
-          PROJECT_DIR=$(find unpacked -name settings.gradle -printf '%h\n' | head -n 1)
-          cp -R "$PROJECT_DIR"/. .
+      - name: Build debug APK
+        run: gradle --no-daemon -p cek-android assembleDebug
 
-      - name: APK olustur
-        run: gradle --no-daemon assembleDebug
-
-      - name: APK dosyasini kaydet
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Cek-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: cek-android-apk
+          path: cek-android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
