@@ -1,0 +1,16 @@
+CEK ANDROID - URUN YONETIMI GUNCELLEMESI
+
+Bu paket, cek-android-github.zip arsivindeki Android projesinin ayri bir kopyasidir.
+Orijinal proje arsivleri degistirilmemistir. iPhone/PWA projesine dokunulmamistir.
+
+Eklenenler:
+- Urun eklerken kategori secme
+- Yeni kategori olusturma
+- Urun adini ve kategorisini duzenleme
+- Kategoriye gore urun filtreleme
+- A-Z, Z-A ve son eklenenler siralamasi
+- Eski urun kayitlari icin otomatik "Genel" kategorisi
+- Yedek geri yuklendiginde kategori alanlarini otomatik tamamlama
+
+Urun kimlikleri (id) korunur; siparislerdeki urun baglantilari degistirilmez.
+Bu paket kaynak kodudur; APK degildir. APK olusturmak icin GitHub Actions is akisi kullanilabilir.
