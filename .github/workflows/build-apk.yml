@@ -13,10 +13,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract Android project archive
-        run: unzip -q "Cek-Android-Guncel-DUZELTME(1).zip" -d .
+        run: unzip -q "Cek-Android-157-Urun-Hazir.zip" -d .
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@qv4
         with:
           distribution: temurin
           java-version: '17'
